@@ -18,7 +18,10 @@ export function Reveal({
   direction = "up",
   as = "div",
 }: Props) {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLElement | null>(null);
+  const setRef = (element: HTMLElement | null) => {
+    ref.current = element;
+  };
   const Tag: ElementType = as;
 
   useEffect(() => {
@@ -45,7 +48,7 @@ export function Reveal({
 
   return (
     <Tag
-      ref={ref}
+      ref={setRef}
       className={`reveal reveal-${direction} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
