@@ -19,7 +19,9 @@ npm run build && npm start   # production
 | Services (overview) | `/services` |
 | Service detail pages | `/industrial-automation`, `/industrial-maintenance`, `/control-panel-solutions`, `/energy-saving-solutions`, `/low-cost-automation` |
 | Industries | `/industries` |
-| Projects & Case Studies | `/projects` |
+| Products (categories) | `/products`, `/products/<category>` (e.g. `/products/mechanical`) |
+| Cart | `/cart` |
+| Order request | `/order` (no online payment; submitted to the PHP backend at `/backend/api/order.php`) |
 | AMC & Support | `/amc-support` |
 | Contact Us | `/contact-us` |
 
@@ -37,18 +39,25 @@ Also generated: `/sitemap.xml`, `/robots.txt`, JSON-LD LocalBusiness schema.
 
 - `lib/site.ts` – company name, phone, email, address, WhatsApp link, hours, nav
 - `lib/content.ts` – marquee chips and the "how we work" steps
-- `lib/data.ts` – services, industries, case studies, AMC features and plans
+- `lib/data.ts` – services, industries, AMC features and plans
+- `lib/products.ts` – product catalogue: parent groups and their sub-products (add or edit products here; ids must stay unique)
+
+## Product images
+
+Each parent group and each product has an optional `image` field in `lib/products.ts`. Until it is set, a neutral placeholder frame with the category icon is shown. To add a photo:
+
+1. Save the file under `public/images/products/` (for example `public/images/products/auto-plc.jpg`). Use JPEG or WebP at about 800 × 600 px, and keep each file under 200 KB.
+2. Set the field, for example `image: "/images/products/auto-plc.jpg"`. A full `https://` URL also works.
+3. Use only images you own or have licence to use. Do not use manufacturer logos or catalogue photos without permission.
 - `tailwind.config.ts` – brand colours (Navy `#123C68`, Green `#64AA35`, Grey `#555D66`)
 - `components/Logo.tsx` – SVG logo mark (blue "P" + green gear); replace with your real logo
 
 ## Before going live
 
 1. **Phone/WhatsApp:** `+91 98765 43210` is the number from the brief; confirm or replace in `lib/site.ts`.
-2. **Enquiry delivery:** copy `.env.example` to `.env.local` and set `ENQUIRY_WEBHOOK_URL`
-   (Zapier / Make / Google Apps Script / CRM). Without it, enquiries are only logged on the server.
-3. **Case studies:** the 3 case studies and metrics are placeholders – replace with real projects.
-4. **Images:** Industries page uses placeholder Unsplash photos; replace with your own.
-5. **Google Map:** `app/contact-us/page.tsx` uses a search-based embed for Ranjangaon MIDC; swap in your exact pin.
-6. **Social links:** footer icons link to `#`; add real profile URLs in `components/Footer.tsx`.
-7. **EN/MR toggle:** currently a UI placeholder; wire to i18n routing when Marathi content is ready.
-8. **Deploy:** works out of the box on Vercel; also runs on any Node host with `npm run build && npm start`.
+2. **Backend:** the storefront posts orders and enquiries to the PHP backend in `ProlineSol-Backend/`. Install it as described in that folder's `README.md`, then test one order and one enquiry end to end on the staging domain.
+3. **Images:** Industries page uses placeholder Unsplash photos; replace with your own.
+4. **Google Map:** `app/contact-us/page.tsx` uses a search-based embed for Ranjangaon MIDC; swap in your exact pin.
+5. **Social links:** footer icons link to `#`; add real profile URLs in `components/Footer.tsx`.
+6. **Deploy to Hostinger Single hosting:** run `npm run build`, then upload the contents of `out/` to `public_html/` (including the hidden `.htaccess` file). Upload the backend to `public_html/backend/`. The storefront is static, so it needs no Node.js runtime on the server.
+7. **Products page data:** `/products` and category pages render live from the backend and fall back to `lib/products.ts` if the backend is unreachable. Product edits made in the admin appear without a rebuild. New categories need a rebuild because their web addresses are fixed.

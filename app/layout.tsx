@@ -6,6 +6,8 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { SITE } from "@/lib/site";
+import { CartProvider } from "@/components/cart/CartProvider";
+import { CatalogueProvider } from "@/components/catalogue/CatalogueProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -91,11 +93,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <ScrollProgress />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <WhatsAppFab />
+        <CatalogueProvider>
+          <CartProvider>
+            <ScrollProgress />
+            <Header />
+            <main id="main">{children}</main>
+            <Footer />
+            <WhatsAppFab />
+          </CartProvider>
+        </CatalogueProvider>
       </body>
     </html>
   );

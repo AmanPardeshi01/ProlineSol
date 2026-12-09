@@ -217,61 +217,6 @@ export const INDUSTRIES: { title: string; text: string; image: string }[] = [
   },
 ];
 
-export type CaseStudy = {
-  title: string;
-  industry: string;
-  category: "Automation" | "Maintenance" | "Energy Saving";
-  challenge: string;
-  solution: string;
-  results: { label: string; before: string; after: string }[];
-};
-
-/** Placeholder case studies – replace figures with real project data. */
-export const CASE_STUDIES: CaseStudy[] = [
-  {
-    title: "PLC Retrofit of a Legacy Assembly Machine",
-    industry: "Automotive & Auto Components",
-    category: "Automation",
-    challenge:
-      "An ageing relay-based assembly machine suffered frequent stoppages, had no fault indication and spares were no longer available.",
-    solution:
-      "Replaced relay logic with a PLC, added an HMI with alarm messages, introduced sensor-based part checks and documented the new program and drawings.",
-    results: [
-      { label: "Cycle time", before: "18 sec", after: "13 sec" },
-      { label: "Monthly breakdown hours", before: "30 hrs", after: "6 hrs" },
-      { label: "Rejections", before: "3.5%", after: "0.8%" },
-    ],
-  },
-  {
-    title: "Preventive Maintenance Programme for Moulding Shop",
-    industry: "Plastic Processing & Injection Moulding",
-    category: "Maintenance",
-    challenge:
-      "Unplanned electrical failures on injection moulding machines were causing missed deliveries and overtime.",
-    solution:
-      "Implemented a scheduled inspection plan with thermography, drive and heater checks, critical spares planning and monthly reporting under an AMC.",
-    results: [
-      { label: "Unplanned stoppages / month", before: "14", after: "4" },
-      { label: "Mean time to repair", before: "3.5 hrs", after: "1.2 hrs" },
-      { label: "Machine availability", before: "86%", after: "95%" },
-    ],
-  },
-  {
-    title: "VFD Automation & Air-Leak Programme",
-    industry: "Sheet Metal & Fabrication",
-    category: "Energy Saving",
-    challenge:
-      "Cooling pumps ran at full speed continuously and compressed-air leaks forced compressors to run at high load.",
-    solution:
-      "Installed VFDs with pressure-based control on pumps, ran an ultrasonic leak survey, repaired leaks and set up idle-time shutdown logic.",
-    results: [
-      { label: "Pump power use", before: "100%", after: "58%" },
-      { label: "Compressor load hours", before: "20 hrs/day", after: "14 hrs/day" },
-      { label: "Estimated payback", before: "–", after: "< 9 months" },
-    ],
-  },
-];
-
 export const AMC_FEATURES: {
   icon: IconName;
   title: string;

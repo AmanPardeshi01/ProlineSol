@@ -6,23 +6,7 @@ import { useEffect, useState } from "react";
 import { NAV } from "@/lib/site";
 import { Logo } from "./Logo";
 import { MenuIcon } from "./Icons";
-
-function LanguageToggle() {
-  // Placeholder: wire to next-intl / i18n routing when Marathi content is ready.
-  return (
-    <label className="flex items-center gap-1.5 text-xs font-semibold text-steel">
-      <span aria-hidden="true">Language:</span>
-      <select
-        defaultValue="en"
-        className="cursor-pointer rounded-full border border-gray-200 bg-white/80 px-3 py-1.5 text-xs font-semibold text-navy transition hover:border-leaf"
-        aria-label="Select language"
-      >
-        <option value="en">EN</option>
-        <option value="mr">MR</option>
-      </select>
-    </label>
-  );
-}
+import { CartButton } from "./cart/CartButton";
 
 export function Header() {
   const pathname = usePathname();
@@ -74,23 +58,24 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-4 xl:flex">
-          <LanguageToggle />
-          <Link href="/contact-us#enquiry" className="btn btn-primary !py-2.5">
-            Get a Quote
-          </Link>
+        <div className="flex items-center gap-3">
+          <div className="hidden items-center gap-4 xl:flex">
+            <Link href="/contact-us#enquiry" className="btn btn-primary !py-2.5">
+              Get a Quote
+            </Link>
+          </div>
+          <CartButton />
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-navy text-white transition active:scale-95 xl:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label="Toggle menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <MenuIcon open={open} />
+          </button>
         </div>
-
-        <button
-          type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-navy text-white transition active:scale-95 xl:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label="Toggle menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <MenuIcon open={open} />
-        </button>
       </div>
 
       {open && (
@@ -114,8 +99,7 @@ export function Header() {
                 </Link>
               );
             })}
-            <div className="mt-3 flex items-center justify-between gap-4 px-2 pb-1">
-              <LanguageToggle />
+            <div className="mt-3 flex items-center justify-end gap-4 px-2 pb-1">
               <Link href="/contact-us#enquiry" className="btn btn-primary">
                 Get a Quote
               </Link>

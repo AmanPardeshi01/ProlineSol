@@ -1,10 +1,13 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { apiUrl } from "@/lib/api";
 import { ArrowIcon, CheckIcon } from "./Icons";
 
 type Variant = "general" | "amc";
 type Status = "idle" | "sending" | "success" | "error";
+
+const FALLBACK_ERROR = "Could not send your enquiry. Please try WhatsApp or call us.";
 
 export function EnquiryForm({ variant = "general" }: { variant?: Variant }) {
   const [status, setStatus] = useState<Status>("idle");
@@ -14,27 +17,41 @@ export function EnquiryForm({ variant = "general" }: { variant?: Variant }) {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
+    const data = new FormData(form);
+    const text = (key: string) => String(data.get(key) ?? "");
+
+    const payload = {
+      type: variant,
+      name: text("name"),
+      company: text("company"),
+      phone: text("phone"),
+      email: text("email"),
+      machine: text("machine"),
+      message: text("message"),
+      consent: data.get("consent") === "on",
+      website: text("website"), // honeypot
+    };
+
     setStatus("sending");
     setMessage("");
     try {
-      const res = await fetch("/api/enquiry", {
+      const res = await fetch(apiUrl("api/enquiry.php"), {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, type: variant }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "Something went wrong.");
+      const json = (await res.json().catch(() => null)) as
+        | { ok?: boolean; error?: string }
+        | null;
+      if (!res.ok || !json?.ok) {
+        throw new Error(json?.error ?? FALLBACK_ERROR);
+      }
       setStatus("success");
       setMessage("Enquiry sent. We will get back to you shortly.");
       form.reset();
     } catch (err) {
       setStatus("error");
-      setMessage(
-        err instanceof Error
-          ? err.message
-          : "Could not send your enquiry. Please try WhatsApp or call us.",
-      );
+      setMessage(err instanceof Error ? err.message : FALLBACK_ERROR);
     }
   }
 
@@ -129,6 +146,7 @@ export function EnquiryForm({ variant = "general" }: { variant?: Variant }) {
           name="message"
           required
           rows={5}
+          maxLength={2000}
           className="input resize-y"
           placeholder={
             isAmc
@@ -137,6 +155,14 @@ export function EnquiryForm({ variant = "general" }: { variant?: Variant }) {
           }
         />
       </div>
+
+      <label className="flex items-start gap-3 text-sm">
+        <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 accent-navy" />
+        <span>
+          I agree that Proline Industrial Solutions may contact me by phone, WhatsApp or email
+          about this enquiry. *
+        </span>
+      </label>
 
       <button
         type="submit"

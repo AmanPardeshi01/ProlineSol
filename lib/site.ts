@@ -26,7 +26,7 @@ export const NAV = [
   { label: "About Us", href: "/about-us" },
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
-  { label: "Projects", href: "/projects" },
+  { label: "Products", href: "/products" },
   { label: "AMC & Support", href: "/amc-support" },
   { label: "Contact Us", href: "/contact-us" },
 ];
