@@ -1,0 +1,15 @@
+# Backend access rules (Apache / LiteSpeed on Hostinger).
+
+Options -Indexes
+
+# Block direct access to private code, configuration and schema files.
+RewriteEngine On
+RewriteRule ^(config|lib|sql)(/|$) - [F,L]
+RewriteRule \.(sql|json|lock|log|bak|ini)$ - [F,L]
+
+# Security headers for the backend
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

@@ -1,10 +1,8 @@
-node_modules
-.next
-out
+﻿node_modules/
 .env
-.env.local
-next-env.d.ts
-*.tsbuildinfo
-
-_backup/
-.vscode/tasks.json
+.env.*
+!.env.example
+.next/
+out/
+dist/
+build/

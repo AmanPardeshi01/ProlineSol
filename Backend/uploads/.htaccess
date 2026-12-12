@@ -1,0 +1,6 @@
+Options -ExecCGI
+RemoveHandler .php .phtml .php3 .php5
+RemoveType .php .phtml .php3 .php5
+<FilesMatch "\.(php|phtml|php3|php4|php5|pl|py|cgi)$">
+  Require all denied
+</FilesMatch>
