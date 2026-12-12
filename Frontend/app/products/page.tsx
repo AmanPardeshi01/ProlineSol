@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CtaBand, PageHero } from "@/components/Sections";
-import { GroupGrid } from "@/components/products/GroupGrid";
+import { ProductsBrowser } from "@/components/products/ProductsBrowser";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -14,13 +14,13 @@ export default function ProductsPage() {
     <>
       <PageHero
         title="Industrial products, organised by category"
-        text="Choose a category, add the components you need to your cart and send an order request. Our team confirms pricing and availability."
+        text="Search for a part or choose a category, add the components you need to your cart and send an order request. Our team confirms pricing and availability."
         to="mist"
       />
 
       <section className="bg-mist pb-24 sm:pb-32">
         <div className="container-x">
-          <GroupGrid />
+          <ProductsBrowser />
         </div>
       </section>
 

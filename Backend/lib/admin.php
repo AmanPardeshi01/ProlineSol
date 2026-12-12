@@ -23,6 +23,16 @@ const ICON_NAMES = [
 ];
 const PER_PAGE = 25;
 
+/** Category slugs become public web addresses. These names are reserved for the storefront's fallback page. */
+const RESERVED_SLUGS = ['_shell'];
+
+/** Turns a category title into a URL slug such as "pneumatic-valves". Returns an empty string if nothing usable remains. */
+function slugify(string $text): string
+{
+    $slug = preg_replace('/[^a-z0-9]+/', '-', strtolower($text)) ?? '';
+    return rtrim(substr(trim($slug, '-'), 0, 60), '-');
+}
+
 function status_badge(string $status, array $labels): string
 {
     return '<span class="badge badge-' . e($status) . '">' . e($labels[$status] ?? $status) . '</span>';

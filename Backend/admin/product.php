@@ -36,6 +36,13 @@ $error = null;
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     csrf_verify();
+    if (($_POST['action'] ?? '') === 'delete' && $product !== null) {
+        delete_upload($product['image_path']);
+        db_exec('DELETE FROM products WHERE id = ?', [$id]);
+        audit('product_deleted', 'product', $id);
+        flash('success', 'Product deleted. Past orders keep the product name they recorded.');
+        redirect('products.php');
+    }
     $form = [
         'name' => text_in($_POST, 'name', 190),
         'group_id' => (string) ($_POST['group_id'] ?? ''),
@@ -170,4 +177,15 @@ admin_head($title, $user, 'products');
     <button class="btn" type="submit"><?= $product === null ? 'Create product' : 'Save product' ?></button>
   </div>
 </form>
+
+<?php if ($product !== null): ?>
+<form method="post" class="card" onsubmit="return confirm('Delete this product permanently? This cannot be undone.');">
+  <h2>Delete product</h2>
+  <p class="muted">Deleting removes the product from the admin and the website. To keep the record but hide it, untick "Visible on the website" and save. Past orders keep the product name they recorded.</p>
+  <input type="hidden" name="_csrf" value="<?= e(csrf_token()) ?>">
+  <input type="hidden" name="id" value="<?= (int) $id ?>">
+  <input type="hidden" name="action" value="delete">
+  <button class="btn danger" type="submit">Delete product</button>
+</form>
+<?php endif; ?>
 <?php admin_foot();

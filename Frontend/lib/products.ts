@@ -36,6 +36,12 @@ export type ProductGroup = {
   products: Product[];
 };
 
+/**
+ * URL segment of the shell page that serves categories added in the admin after
+ * the last build. Must match the reserved slug in the backend (RESERVED_SLUGS).
+ */
+export const SHELL_CATEGORY = "_shell";
+
 export const PRODUCT_GROUPS: ProductGroup[] = [
   {
     slug: "automation",

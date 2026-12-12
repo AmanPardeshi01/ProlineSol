@@ -30,6 +30,12 @@ RewriteRule ^(.+)/$ /$1 [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+)$ $1.html [L]
+
+# Categories added in the admin after the last build have no exported page.
+# Serve the shell page for them; it loads the category from the backend. The guards stop a rewrite loop.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^products/[^/]+$ /products/_shell.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>
