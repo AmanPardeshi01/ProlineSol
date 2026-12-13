@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { apiUrl } from "@/lib/api";
+import { apiUrl, assetUrl } from "@/lib/api";
 import type { IconName } from "@/lib/data";
 import { PRODUCT_GROUPS, type Product, type ProductGroup } from "@/lib/products";
 
@@ -61,7 +61,7 @@ function parseLive(raw: unknown): ProductGroup[] | null {
         id: item.id,
         name: item.name,
         description: typeof item.description === "string" ? item.description : "",
-        image: text(item.image),
+        image: assetUrl(text(item.image)),
         partNumber: text(item.partNumber),
         brand: text(item.brand),
         leadTime: text(item.leadTime),
@@ -72,7 +72,7 @@ function parseLive(raw: unknown): ProductGroup[] | null {
       title: g.title,
       icon: (text(g.icon) ?? "panel") as IconName,
       summary: typeof g.summary === "string" ? g.summary : "",
-      image: text(g.image),
+      image: assetUrl(text(g.image)),
       products,
     });
   }
@@ -92,6 +92,7 @@ export function CatalogueProvider({ children }: { children: ReactNode }) {
     const controller = new AbortController();
     fetch(apiUrl("api/catalogue.php"), {
       signal: controller.signal,
+      cache: "no-store",
       headers: { Accept: "application/json" },
     })
       .then((res) => (res.ok ? res.json() : null))

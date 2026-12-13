@@ -4,11 +4,12 @@ import { CategoryView } from "@/components/products/CategoryView";
 import { PRODUCT_GROUPS, SHELL_CATEGORY, findGroup } from "@/lib/products";
 
 /**
- * Categories listed at build time get their own static page. The shell page
- * serves any other slug, including categories added in the admin later; see
- * public/.htaccess and components/products/CategoryView.tsx.
+ * Categories listed at build time get a static page. Any other slug, such as a
+ * category added in the admin later, is rendered on request in `next dev`, and
+ * served by the shell page on Hostinger (see public/.htaccess). The page reads
+ * the category from the live catalogue, so it works without a rebuild.
  */
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return [

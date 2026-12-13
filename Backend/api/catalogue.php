@@ -10,4 +10,5 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
     json_error('Method not allowed.', 405);
 }
 
-json_response(['ok' => true, 'groups' => catalogue_public()], 200, true);
+// Not cached: products and categories changed in the admin must show on the next page load.
+json_response(['ok' => true, 'groups' => catalogue_public()], 200, false);
