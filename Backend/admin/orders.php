@@ -9,7 +9,7 @@ $user = require_perm('orders');
 $total = (int) db_val("SELECT COUNT(*) FROM orders o $where", $params);
 $rows = db_all(
     "SELECT o.id, o.reference, o.status, o.company, o.name, o.created_at, o.anonymised,
-            (SELECT COUNT(*) FROM order_items i WHERE i.order_id = o.id) AS lines
+            (SELECT COUNT(*) FROM order_items i WHERE i.order_id = o.id) AS line_count
        FROM orders o $where
       ORDER BY o.created_at DESC, o.id DESC
       LIMIT " . PER_PAGE . " OFFSET $offset",
@@ -47,7 +47,7 @@ admin_head('Orders', $user, 'orders');
       <td><?= e($r['company']) ?><?= (int) $r['anonymised'] ? ' <span class="muted">(removed)</span>' : '' ?></td>
       <td><?= e($r['name']) ?></td>
       <td><?= status_badge($r['status'], ORDER_STATUSES) ?></td>
-      <td><?= (int) $r['lines'] ?></td>
+      <td><?= (int) $r['line_count'] ?></td>
       <td><?= e($r['created_at']) ?></td>
     </tr>
   <?php endforeach; ?>

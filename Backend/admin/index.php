@@ -30,13 +30,13 @@ admin_head('Dashboard', $user, 'dashboard');
 <table>
   <tr><th>Reference</th><th>Company</th><th>Status</th><th>Products</th><th>Received</th></tr>
   <?php foreach (db_all('SELECT o.id, o.reference, o.company, o.status, o.created_at,
-                         (SELECT COUNT(*) FROM order_items i WHERE i.order_id = o.id) AS lines
+                         (SELECT COUNT(*) FROM order_items i WHERE i.order_id = o.id) AS line_count
                          FROM orders o ORDER BY o.created_at DESC, o.id DESC LIMIT 8') as $o): ?>
     <tr>
       <td><a href="order.php?id=<?= (int) $o['id'] ?>"><?= e($o['reference']) ?></a></td>
       <td><?= e($o['company']) ?></td>
       <td><?= status_badge($o['status'], ORDER_STATUSES) ?></td>
-      <td><?= (int) $o['lines'] ?></td>
+      <td><?= (int) $o['line_count'] ?></td>
       <td><?= e($o['created_at']) ?></td>
     </tr>
   <?php endforeach; ?>
