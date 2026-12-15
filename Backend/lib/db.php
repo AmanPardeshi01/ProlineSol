@@ -6,12 +6,28 @@ function db(): PDO
     static $pdo = null;
     if ($pdo === null) {
         $c = config('db');
-        $dsn = sprintf('mysql:host=%s;dbname=%s;charset=utf8mb4', $c['host'], $c['name']);
-        $pdo = new PDO($dsn, $c['user'], $c['pass'], [
+        $port = (int) ($c['port'] ?? 3306);
+        $dsn = sprintf(
+            'mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4',
+            $c['host'],
+            $port,
+            $c['name']
+        );
+
+        $options = [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
-        ]);
+        ];
+
+        // Enable TLS/SSL when ssl_ca is configured (required by TiDB Cloud)
+        if (!empty($c['ssl_ca']) && file_exists($c['ssl_ca'])) {
+            $options[PDO::MYSQL_ATTR_SSL_CA] = $c['ssl_ca'];
+            $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+        }
+
+        $pdo = new PDO($dsn, $c['user'], $c['pass'], $options);
+
         // Keep MySQL NOW() in the same timezone as PHP so time-window checks agree.
         $pdo->exec("SET time_zone = '+05:30'");
     }

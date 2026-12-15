@@ -1,0 +1,19 @@
+FROM php:8.3-apache
+
+# Install MySQL PDO extensions & update CA certificates for TiDB Cloud TLS
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+    && docker-php-ext-install pdo pdo_mysql mysqli \
+    && a2enmod rewrite headers \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy backend code into Apache document root
+COPY . /var/www/html/
+
+# Ensure uploads directory is writable
+RUN mkdir -p /var/www/html/uploads/products /var/www/html/uploads/groups \
+    && chown -R www-data:www-data /var/www/html/uploads
+
+# Configure Apache to listen on Render's dynamic $PORT (falls back to 80 locally)
+RUN sed -i 's/80/${PORT}/g' /etc/apache2/sites-available/000-default.conf /etc/apache2/ports.conf
+
+EXPOSE 80
