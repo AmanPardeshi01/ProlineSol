@@ -1,4 +1,4 @@
 # config/config.php
-config/install.lock
+# config/install.lock
 uploads/*
 !uploads/.htaccess
